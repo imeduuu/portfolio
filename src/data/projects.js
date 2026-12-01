@@ -12,7 +12,7 @@
  *               conceptual. Requiere imageAlt.
  * - imageAlt:   texto alternativo descriptivo de la captura.
  *
- * Las cifras de los highlights se verificaron en los repositorios (noviembre de 2026).
+ * Las cifras de los highlights se verificaron en los repositorios (diciembre de 2026, v1.1.0).
  */
 
 export const projects = [
@@ -20,7 +20,7 @@ export const projects = [
     id: 'cancha',
     name: 'Cancha',
     kind: 'Aplicación web full-stack · Gestión deportiva',
-    status: 'v1 en producción',
+    status: 'v1.1 en producción',
     statusType: 'live',
     featured: true,
     summary:
@@ -30,9 +30,9 @@ export const projects = [
     contribution:
       'Diseñé las capas y las reglas de dependencia, que el lint verifica: el dominio no puede importar React, Node ni globales del navegador. Construí la API con autenticación JWT y token de refresco rotativo en cookie HttpOnly, persistencia en MongoDB con transacciones y control de versiones optimista, y los importadores de resultados desde fuentes oficiales y ESPN. El CI ejecuta lint, build, pruebas unitarias y de integración, y E2E con Playwright en escritorio y móvil; la API se despliega en Render con Docker y la web en Vercel.',
     highlights: [
-      '166 archivos de prueba con Vitest en núcleo, API y web, más recorridos E2E con Playwright.',
+      '174 archivos de prueba con Vitest en núcleo, API y web, más recorridos E2E con Playwright.',
       'Suite de contrato de 13 casos que cumplen los 3 repositorios: localStorage, MongoDB y memoria.',
-      'Importa ligas y copas de Chile, Argentina, Brasil y Conmebol desde ANFP, ANFA, CBF y ESPN.',
+      'Importa ligas y copas de Chile, Argentina, Brasil y Conmebol desde ANFP, CBF, Copa Argentina y ESPN.',
       'La API se despliega en Render solo cuando el CI de GitHub Actions termina en verde.',
     ],
     tech: ['React', 'TypeScript', 'NestJS', 'GraphQL', 'MongoDB', 'GitHub Actions', 'Docker'],
@@ -41,7 +41,7 @@ export const projects = [
     visual: 'cancha',
     image: '/projects/cancha.webp',
     imageAlt:
-      'Pantalla principal de Cancha con la biblioteca de torneos y el simulador de campeonatos.',
+      'Resumen del torneo en Cancha: datos de la liga, próximo paso, avance de la temporada, tabla resumida y últimos resultados.',
   },
   {
     id: 'cabanias',
