@@ -625,6 +625,26 @@ h1 span {
   margin: 12px 0 0;
 }
 
+/* Funciones y nota ocupan todo el ancho, también en la tarjeta destacada de dos columnas. */
+.detail-features,
+.project-detail .project-note {
+  grid-column: 1 / -1;
+}
+
+.detail-features .project-highlights {
+  max-width: none;
+  margin-top: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  column-gap: 32px;
+}
+
+.project-detail .project-note {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
 /* --------------------------------------------------------------------------
    7. Vistas conceptuales de proyectos (ilustraciones en CSS)
    -------------------------------------------------------------------------- */

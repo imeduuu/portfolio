@@ -11,8 +11,10 @@
  * - image:      ruta a una captura real (p. ej. '/projects/cancha.webp'); reemplaza la vista
  *               conceptual. Requiere imageAlt.
  * - imageAlt:   texto alternativo descriptivo de la captura.
+ * - features:   funciones principales; se listan en el detalle como «03 / FUNCIONES».
+ * - note:       aviso breve que se muestra al final del detalle (p. ej. arranque en frío).
  *
- * Las cifras de los highlights se verificaron en los repositorios (diciembre de 2026, v1.1.0).
+ * Las cifras de los highlights se verificaron en los repositorios (diciembre de 2026, v1.2.0).
  */
 
 export const projects = [
@@ -20,7 +22,7 @@ export const projects = [
     id: 'cancha',
     name: 'Cancha',
     kind: 'Aplicación web full-stack · Gestión deportiva',
-    status: 'v1.1 en producción',
+    status: 'v1.2 en producción',
     statusType: 'live',
     featured: true,
     summary:
@@ -28,14 +30,33 @@ export const projects = [
     description:
       'Monorepo con npm workspaces: un núcleo de dominio en TypeScript puro (sin DOM ni APIs de Node), una web en React y Vite, y una API en NestJS que expone los casos de uso por GraphQL. Funciona sin cuenta guardando en el navegador; con una cuenta opcional, la biblioteca de campeonatos se sincroniza en el servidor y se abre desde cualquier navegador.',
     contribution:
-      'Diseñé las capas y las reglas de dependencia, que el lint verifica: el dominio no puede importar React, Node ni globales del navegador. Construí la API con autenticación JWT y token de refresco rotativo en cookie HttpOnly, persistencia en MongoDB con transacciones y control de versiones optimista, y los importadores de resultados desde fuentes oficiales y ESPN. El CI ejecuta lint, build, pruebas unitarias y de integración, y E2E con Playwright en escritorio y móvil; la API se despliega en Render con Docker y la web en Vercel.',
+      'Diseñé las capas y las reglas de dependencia, que el lint verifica: el dominio no puede importar React, Node ni globales del navegador. Construí la API con autenticación JWT y token de refresco rotativo en cookie HttpOnly, persistencia en MongoDB con transacciones y control de versiones optimista, y los importadores de resultados desde fuentes oficiales y ESPN. El CI ejecuta lint, build, pruebas unitarias y de integración, y E2E con Playwright en escritorio y móvil; la API se despliega en Render con Docker y la web en Vercel, ambas solo desde la rama production y con el CI en verde.',
     highlights: [
-      '174 archivos de prueba con Vitest en núcleo, API y web, más recorridos E2E con Playwright.',
-      'Suite de contrato de 13 casos que cumplen los 3 repositorios: localStorage, MongoDB y memoria.',
-      'Importa ligas y copas de Chile, Argentina, Brasil y Conmebol desde ANFP, CBF, Copa Argentina y ESPN.',
-      'La API se despliega en Render solo cuando el CI de GitHub Actions termina en verde.',
+      'Más de 2.100 pruebas con Vitest en núcleo, API, proxy y web, y 155 recorridos E2E con Playwright en escritorio y móvil, con auditoría de accesibilidad WCAG 2.1 AA.',
+      'Aplica los reglamentos oficiales de Chile, Argentina y Brasil: desempates, ascensos, descensos y cupos a Libertadores y Sudamericana 2027, cada uno con su fuente y estado (verificado o provisional).',
+      'Arquitectura hexagonal en un monorepo TypeScript: la lógica deportiva vive en un núcleo puro que comparten la web y la API (NestJS, GraphQL y MongoDB con transacciones).',
+      'CI/CD con GitHub Actions: la API se despliega en Render y la web en Vercel solo desde la rama production y con el CI en verde. PageSpeed móvil: 97 en rendimiento y 100 en accesibilidad.',
     ],
-    tech: ['React', 'TypeScript', 'NestJS', 'GraphQL', 'MongoDB', 'GitHub Actions', 'Docker'],
+    features: [
+      'Importa ligas y copas reales de Chile, Argentina, Brasil y Conmebol desde fuentes oficiales.',
+      'Simula fechas, ruedas o temporadas completas, con tablas y desempates de cada reglamento.',
+      'Pasa a la temporada siguiente con ascensos y descensos (Chile, Argentina y Brasil 2027).',
+      'Prepara la Libertadores y la Sudamericana 2027 desde el cierre de temporada.',
+      'Actualiza torneos importados con los resultados oficiales y descarga la tabla como imagen.',
+      'Funciona sin cuenta (en el navegador) o con cuenta (biblioteca en el servidor).',
+    ],
+    note: 'La API usa el plan gratuito de Render: la primera carga puede tardar cerca de un minuto mientras despierta.',
+    tech: [
+      'React',
+      'TypeScript',
+      'NestJS',
+      'GraphQL',
+      'MongoDB',
+      'GitHub Actions',
+      'Docker',
+      'Vitest',
+      'Playwright',
+    ],
     repo: 'https://github.com/imeduuu/cancha',
     demo: 'https://cancha-eduardo-dominguez.vercel.app',
     visual: 'cancha',

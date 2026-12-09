@@ -93,6 +93,17 @@ export default function ProjectCard({ project, number, expanded, onToggle }) {
           <h4 className="detail-label">02 / DESARROLLO Y APORTE</h4>
           <p>{project.contribution}</p>
         </div>
+        {project.features?.length > 0 && (
+          <div className="detail-features">
+            <h4 className="detail-label">03 / FUNCIONES</h4>
+            <ul className="project-highlights">
+              {project.features.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {project.note && <p className="project-note">{project.note}</p>}
       </div>
     </article>
   );
